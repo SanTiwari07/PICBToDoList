@@ -79,7 +79,7 @@ const Home = () => {
     if (!over) return;
 
     const taskId = active.id as string;
-    const overId = over.id as string;
+    const overId = (tasks.find(t => t.id === over.id)?.priority ?? over.id) as string;
 
     // Check if dropped on a column
     if (columns.some(c => c.id === overId)) {
